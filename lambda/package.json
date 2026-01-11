@@ -1,0 +1,22 @@
+{
+  "name": "external-event-receiver-lambda",
+  "version": "1.0.0",
+  "description": "Lambda webhook handler for external events",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sns": "^3.500.0",
+    "svix": "^1.15.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.131",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

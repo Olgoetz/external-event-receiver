@@ -1,0 +1,39 @@
+# =============================================================================
+# Example Terraform Variables
+#
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars to version control if it contains secrets!
+# =============================================================================
+
+# AWS region for deployment
+aws_region = "eu-central-1"
+
+# Project name prefix for all resources
+project_name = "external-event-receiver"
+
+# REQUIRED: Resend accounts configuration
+# Map of account names to their webhook signing secrets
+# Get secrets from Resend dashboard webhook settings. Each secret starts with "whsec_"
+# Webhooks will be accessible at: {lambda_url}/resend/{accountName}
+resend_accounts = {
+  production = "whsec_your_production_secret_here"
+  marketing  = "whsec_your_marketing_secret_here"
+  # Add more accounts as needed
+}
+
+# List of email addresses to receive notifications
+# These addresses will need to confirm their subscription via email
+email_subscribers = [
+  "admin@example.com",
+  "alerts@example.com"
+]
+
+# CORS allowed origins (use ["*"] for development, specific domains for production)
+cors_allowed_origins = ["*"]
+
+# Default tags for all resources
+default_tags = {
+  Project     = "external-event-receiver"
+  ManagedBy   = "terraform"
+  Environment = "production"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "external-event-receiver",
+  "version": "1.0.0",
+  "description": "Serverless webhook receiver for external events",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "eslint lambda/",
+    "lint:fix": "eslint lambda/ --fix",
+    "test": "cd lambda && npm test",
+    "install:lambda": "cd lambda && npm install",
+    "install:all": "npm install && npm run install:lambda",
+    "precommit": "pre-commit run --all-files"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "globals": "^15.14.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Olgoetz/external-event-receiver.git"
+  },
+  "keywords": [
+    "webhook",
+    "lambda",
+    "aws",
+    "resend",
+    "terraform"
+  ],
+  "author": "",
+  "license": "MIT"
+}
